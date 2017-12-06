@@ -1,0 +1,4 @@
+Some notes:
+- if env.sh is not loaded, running `<workspace_root>/.autoproj/bin/autoproj` with the working directory at the root gives you autoproj services. the `exec` subcommand runs a subcommand, setting the environment first.
+- there is a JSON file with info on directories of the packages in `<workspace_root>/.autoproj/installation-manifest`. This is how acd/alocate are much faster than the other tools (they don't need to load the whole configuration).
+- the build folder of a package cannot be assumed to be `<package_srcdir>/build`. Discover with either `alocate -b` or through the installation-manifest. The prefix is either `alocate -p`, or discovered from the installation manifest.
